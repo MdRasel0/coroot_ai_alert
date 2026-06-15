@@ -1,0 +1,17 @@
+version: '3.9'
+
+services:
+  coroot-alert-bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: coroot-alert-bridge
+    ports:
+      - "8080:8080"
+    env_file: .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
